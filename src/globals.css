@@ -24,6 +24,8 @@
   /* Accent is now the brand teal (matches --link); --destructive remains the red used for destructive/error states. */
   --accent: oklch(0.511 0.08606 186.391); /* teal-700 #0f766e */
   --accent-foreground: oklch(0.97 0.001 106.424);
+  /* Solid buttons darken on hover: fading `--accent` gave the label only 4.1:1. */
+  --accent-hover: oklch(0.437 0.07052 188.216); /* teal-800 #115e59 */
   --link: oklch(0.511 0.08606 186.391); /* teal-700 #0f766e */
   --link-hover: oklch(0.437 0.07052 188.216); /* teal-800 #115e59 */
   --destructive: oklch(0.577 0.245 27.325);
@@ -62,6 +64,8 @@
   /* Dark ink, not the near-white used elsewhere: white on teal-600 is only
      3.1:1, which fails WCAG 1.4.3 for button labels. */
   --accent-foreground: oklch(0.147 0.004 49.25);
+  /* Lighter here, not darker: the label is dark ink. */
+  --accent-hover: oklch(0.704 0.12299 182.503); /* teal-500 #14b8a6 */
   --link: oklch(0.785 0.13253 181.912); /* teal-400 #2dd4bf */
   --link-hover: oklch(0.855 0.12508 181.071); /* teal-300 #5eead4 */
   --destructive: oklch(0.704 0.191 22.216);
@@ -102,6 +106,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
   --color-link: var(--link);
   --color-link-hover: var(--link-hover);
   --color-destructive: var(--destructive);
@@ -157,7 +162,7 @@
  * button systems don't drift apart.
  */
 .x-button {
-  @apply bg-accent text-accent-foreground hover:bg-accent/90 shadow-xs transition-all rounded-md px-4 py-2 text-sm font-medium inline-flex no-underline! items-center gap-1;
+  @apply bg-accent text-accent-foreground hover:bg-accent-hover shadow-xs transition-all rounded-md px-4 py-2 text-sm font-medium inline-flex no-underline! items-center gap-1;
   @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
 }
 
@@ -461,8 +466,9 @@
   --tw-prose-invert-links: var(--link);
 }
 
-/* `.x-button` is excluded: it is a button, so it keeps its own text colour. */
-.prose a:not(.x-button):hover {
+/* `.x-button` and `<Button asChild>` links are excluded: they are buttons, so
+   they keep their own text colour. `not-prose` does not stop this rule. */
+.prose a:not(.x-button, [data-slot=button]):hover {
   color: var(--link-hover);
 }
 
