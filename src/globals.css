@@ -461,8 +461,9 @@
   --tw-prose-invert-links: var(--link);
 }
 
-/* `.x-button` is excluded: it is a button, so it keeps its own text colour. */
-.prose a:not(.x-button):hover {
+/* `.x-button` and `<Button asChild>` links are excluded: they are buttons, so
+   they keep their own text colour. `not-prose` does not stop this rule. */
+.prose a:not(.x-button, [data-slot=button]):hover {
   color: var(--link-hover);
 }
 
